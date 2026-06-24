@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Программистов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a1a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a3e;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #b0b0d0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(123, 47, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #8888aa;
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .code-block {
+            background: #111128;
+            border: 1px solid #1a1a3e;
+            border-radius: 12px;
+            padding: 25px 35px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            text-align: left;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7, #ff6b9d);
+        }
+
+        .code-block .keyword { color: #c678dd; }
+        .code-block .function { color: #61afef; }
+        .code-block .string { color: #98c379; }
+        .code-block .comment { color: #5c6370; }
+        .code-block .variable { color: #e5c07b; }
+
+        /* Sections */
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #111128, #1a1a3e);
+            border: 1px solid #2a2a5e;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(123, 47, 247, 0.2);
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .label {
+            color: #8888aa;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .lang-card {
+            background: #111128;
+            border: 1px solid #1a1a3e;
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-3px);
+            border-color: #7b2ff7;
+        }
+
+        .lang-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .lang-card p {
+            color: #8888aa;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .lang-card .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.popular { background: rgba(0, 212, 255, 0.15); color: #00d4ff; }
+        .badge.growing { background: rgba(123, 47, 247, 0.15); color: #a87bff; }
+        .badge.classic { background: rgba(255, 107, 157, 0.15); color: #ff6b9d; }
+
+        /* Roles */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, #111128, #161638);
+            border: 1px solid #1a1a3e;
+            border-radius: 16px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 0 16px 0 80px;
+            opacity: 0.1;
+        }
+
+        .role-card:nth-child(1)::after { background: #00d4ff; }
+        .role-card:nth-child(2)::after { background: #7b2ff7; }
+        .role-card:nth-child(3)::after { background: #ff6b9d; }
+        .role-card:nth-child(4)::after { background: #98c379; }
+        .role-card:nth-child(5)::after { background: #e5c07b; }
+        .role-card:nth-child(6)::after { background: #56b6c2; }
+
+        .role-card .icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .role-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .role-card p {
+            color: #8888aa;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        /* Tips */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background: #111128;
+            border: 1px solid #1a1a3e;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 3px solid #7b2ff7;
+        }
+
+        .tip-card h3 {
+            color: #00d4ff;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .tip-card p {
+            color: #8888aa;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        /* Quotes */
+        .quotes-carousel {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .quotes-carousel::-webkit-scrollbar { height: 4px; }
+        .quotes-carousel::-webkit-scrollbar-track { background: #111128; }
+        .quotes-carousel::-webkit-scrollbar-thumb { background: #7b2ff7; border-radius: 2px; }
+
+        .quote-card {
+            min-width: 350px;
+            background: linear-gradient(135deg, #111128, #1a1a3e);
+            border: 1px solid #2a2a5e;
+            border-radius: 16px;
+            padding: 35px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        .quote-card .text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #d0d0e8;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .quote-card .author {
+            color: #7b2ff7;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00d4ff, #7b2ff7, #ff6b9d);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 0;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 50%;
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 30px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 30px;
+            text-align: right;
+        }
+
+        .timeline-content {
+            background: #111128;
+            border: 1px solid #1a1a3e;
+            border-radius: 12px;
+            padding: 20px 25px;
+            max-width: 400px;
+        }
+
+        .timeline-content .year {
+            font-size: 0.8rem;
+            color: #7b2ff7;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h3 {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #8888aa;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            border-top: 1px solid #1a1a3e;
+            background: #080816;
+        }
+
+        footer p {
+            color: #5c5c8a;
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: #ff6b9d;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate:nth-child(1) { animation-delay: 0.1s; }
+        .animate:nth-child(2) { animation-delay: 0.2s; }
+        .animate:nth-child(3) { animation-delay: 0.3s; }
+        .animate:nth-child(4) { animation-delay: 0.4s; }
+        .animate:nth-child(5) { animation-delay: 0.5s; }
+        .animate:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.8rem; }
+            .code-block { font-size: 0.85rem; padding: 20px 25px; }
+            section h2 { font-size: 1.8rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; margin-left: 0 !important; justify-content: flex-start !important; }
+            .timeline-item .timeline-content { margin-left: 50px !important; margin-right: 0 !important; text-align: left !important; }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">&lt;/&gt; Кодеры</div>
+        <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#languages">Языки</a></li>
+            <li><a href="#roles">Роли</a></li>
+            <li><a href="#history">История</a></li>
+            <li><a href="#tips">Советы</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <h1>Мир <span>Программистов</span></h1>
+        <p>Люди, которые создают технологии, меняющие мир. От простых скриптов до искусственного интеллекта &mdash; программисты строят цифровое будущее.</p>
+        <div class="code-block">
+            <span class="keyword">const</span> <span class="variable">developer</span> = {<br>
+            &nbsp;&nbsp;<span class="function">name</span>: <span class="string">"Ты"</span>,<br>
+            &nbsp;&nbsp;<span class="function">passion</span>: <span class="string">"Код"</span>,<br>
+            &nbsp;&nbsp;<span class="function">mission</span>: <span class="string">"Менять мир"</span>,<br>
+            &nbsp;&nbsp;<span class="function">learn</span>: () =&gt; <span class="string">"Каждый день"</span><br>
+            };
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat-card reveal">
+            <div class="number" data-target="28">0</div>
+            <div class="label">млн разработчиков в мире</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="number" data-target="700">0</div>
+            <div class="label">языков программирования</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="number" data-target="50">0</div>
+            <div class="label">лет истории</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="number" data-target="100">0</div>
+            <div class="label">млрд строк кода в мире</div>
+        </div>
+    </div>
+
+    <section id="languages">
+        <h2>Популярные Языки</h2>
+        <div class="languages-grid">
+            <div class="lang-card reveal animate">
+                <h3>Python</h3>
+                <p>Простой и мощный язык. Идеален для ИИ, машинного обучения, анализа данных и веб-разработки.</p>
+                <span class="badge popular">Хит 2025</span>
+            </div>
+            <div class="lang-card reveal animate">
+                <h3>JavaScript</h3>
+                <p>Язык интернета. С помощью JS создают интерактивные сайты, приложения и серверы.</p>
+                <span class="badge popular">Хит 2025</span>
+            </div>
+            <div class="lang-card reveal animate">
+                <h3>TypeScript</h3>
+                <p>JavaScript, но с типами. Делает код надёжнее и удобнее для больших проектов.</p>
+                <span class="badge growing">Растёт</span>
+            </div>
+            <div class="lang-card reveal animate">
+                <h3>Rust</h3>
+                <p>Быстрый и безопасный. Идеален для системного программирования и криптовалют.</p>
+                <span class="badge growing">Растёт</span>
+            </div>
+            <div class="lang-card reveal animate">
+                <h3>Java</h3>
+                <p>"Пиши один раз, запускай везде." Классика для корпоративных приложений и Android.</p>
+                <span class="badge classic">Классика</span>
+            </div>
+            <div class="lang-card reveal animate">
+                <h3>C++</h3>
+                <p>Максимальная скорость. Игровые движки, ОС, браузеры — всё на C++.</p>
+                <span class="badge classic">Классика</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="roles">
+        <h2>Кем Быть?</h2>
+        <div class="roles-grid">
+            <div class="role-card reveal animate">
+                <div class="icon">&#127760;</div>
+                <h3>Frontend-разработчик</h3>
+                <p>Создаёт то, что видят пользователи: красивые интерфейсы, анимации, адаптивный дизайн.</p>
+            </div>
+            <div class="role-card reveal animate">
+                <div class="icon">&#9881;&#65039;</div>
+                <h3>Backend-разработчик</h3>
+                <p>Строит серверную логику, базы данных и API — невидимую, но критичную часть приложений.</p>
+            </div>
+            <div class="role-card reveal animate">
+                <div class="icon">&#129302;</div>
+                <h3>Data Scientist</h3>
+                <p>Анализирует данные, строит модели машинного обучения и находит паттерны в океане информации.</p>
+            </div>
+            <div class="role-card reveal animate">
+                <div class="icon">&#128737;&#65039;</div>
+                <h3>DevOps-инженер</h3>
+                <p>Настраивает инфраструктуру, автоматизирует деплой и следит за работой сервисов.</p>
+            </div>
+            <div class="role-card reveal animate">
+                <div class="icon">&#128241;</div>
+                <h3>Mobile-разработчик</h3>
+                <p>Создаёт приложения для смартфонов на iOS и Android, меняя жизнь миллионов людей.</p>
+            </div>
+            <div class="role-card reveal animate">
+                <div class="icon">&#128165;</div>
+                <h3>Cyber Security</h3>
+                <p>Защищает системы от взлома, находит уязвимости и оберегает данные пользователей.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="history">
+        <h2>История Программирования</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">1957</div>
+                    <h3>FORTRAN</h3>
+                    <p>Первый высокоуровневый язык программирования, созданный в IBM.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">1972</div>
+                    <h3>C</h3>
+                    <p>Деннис Ритчи создал язык C в Bell Labs. Основа большинства ОС.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">1991</div>
+                    <h3>Python</h3>
+                    <p>Гuido van Rossum выпустил Python — простой и элегантный язык.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">1995</div>
+                    <h3>JavaScript</h3>
+                    <p>Brendan Eich создал JS за 10 дней. Теперь он правит вебом.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">2010</div>
+                    <h3>Rust</h3>
+                    <p> Mozilla начал работу над безопасным системным языком будущего.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="year">2025</div>
+                    <h3>AI-эра</h3>
+                    <p>ИИ помогает программистам писать код быстрее, чем когда-либо.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <h2>Советы для Новичков</h2>
+        <div class="tips-container">
+            <div class="tip-card reveal">
+                <h3>Начни с одного языка</h3>
+                <p>Не пытайся выучить всё сразу. Выбери Python или JavaScript и углубись в них. Мастерство одного языка даст фундамент для остальных.</p>
+            </div>
+            <div class="tip-card reveal">
+                <h3>Пиши код каждый день</h3>
+                <p>Программирование — это навык. Как и спорт, он требует ежедневных тренировок. Даже 30 минут в день дадут результат.</p>
+            </div>
+            <div class="tip-card reveal">
+                <h3>Делай проекты</h3>
+                <p>Туториалы — хорошо, но настоящие знания приходят, когда ты создаёшь свои проекты. Мотивация растёт вместе с результатом.</p>
+            </div>
+            <div class="tip-card reveal">
+                <h3>Читай чужой код</h3>
+                <p>GitHub — кладезь мудрости. Изучай проекты других разработчиков, чтобы расти и учиться лучшим практикам.</p>
+            </div>
+            <div class="tip-card reveal">
+                <h3>Не бойся ошибок</h3>
+                <p>Каждая ошибка — это урок. Даже опытные программисты тратят часы на отладку. Ошибки — путь к мастерству.</p>
+            </div>
+            <div class="tip-card reveal">
+                <h3>Присоединяйся к сообществу</h3>
+                <p>Форумы, Discord, хакатоны, митапы. Общение с другими разработчиками ускоряет рост в разы.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Мудрость Разработчиков</h2>
+        <div class="quotes-carousel">
+            <div class="quote-card">
+                <div class="text">"Программирование — это не про компьютеры. Это про мышление."</div>
+                <div class="author">— Стив Джобс</div>
+            </div>
+            <div class="quote-card">
+                <div class="text">"Лучший способ предсказать будущее — изобрести его."</div>
+                <div class="author">— Алан Кей</div>
+            </div>
+            <div class="quote-card">
+                <div class="text">"Простота — это предельная утончённость."</div>
+                <div class="author">— Леонардо да Винчи</div>
+            </div>
+            <div class="quote-card">
+                <div class="text">"В любой момент времени лучший код — это тот, который ещё не написан."</div>
+                <div class="author">— Джефф Атвуд</div>
+            </div>
+            <div class="quote-card">
+                <div class="text">"Искусство программирования — это управление сложностью."</div>
+                <div class="author">— Лесли Лэмпорт</div>
+            </div>
+            <div class="quote-card">
+                <div class="text">"Тестируйте не только то, что написали, но и то, что могли написать."</div>
+                <div class="author">— Борис Бехлер</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Сделано с <span class="heart">&#10084;&#65039;</span> для начинающих программистов &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Counter animation
+        const counters = document.querySelectorAll('.number[data-target]');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / speed;
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target >= 100 ? target + '+' : target;
+                    }
+                };
+                updateCounter();
+            });
+        };
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        let counterAnimated = false;
+        window.addEventListener('scroll', () => {
+            revealOnScroll();
+            if (!counterAnimated) {
+                const statsSection = document.querySelector('.stats');
+                if (statsSection.getBoundingClientRect().top < window.innerHeight - 100) {
+                    animateCounters();
+                    counterAnimated = true;
+                }
+            }
+        });
+
+        window.addEventListener('load', revealOnScroll);
+    </script>
+
+</body>
+</html>
